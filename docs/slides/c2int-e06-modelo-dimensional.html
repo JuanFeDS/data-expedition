@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 6 · Modelo dimensional y SQL analítico · EstudIA</title>
+<link rel="stylesheet" href="estudia.css">
+</head>
+<body>
+<div class="escenario">
+  <!-- 1 · PORTADA -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 130px">Nivel intermedio · Sesión 6</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 110px; line-height: 1.02">Ordena tus datos para preguntar mejor</h1>
+      <p class="docente" style="font-size: 44px">Modelo dimensional, SQL analítico y tiempo para terminar tus ejercicios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+  <!-- 2 · HOJA DE RUTA -->
+  <section class="slide slide--azul slide--ruta">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Hoy, en tres horas</span>
+    <h2 class="titulo" style="font-size: 80px">Lo que haremos hoy</h2>
+    <div class="bt">
+      <div class="seg seg--chica" style="--m: 10" data-paso="1"><i style="--c: #11c9ee">10</i><span>Inicio</span></div>
+      <div class="seg" style="--m: 40" data-paso="2"><i style="--c: #ff7c1a">40</i><span>Modelo dimensional</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="3"><i style="--c: #9aa0b0">10</i><span>Pausa</span></div>
+      <div class="seg" style="--m: 35" data-paso="4"><i style="--c: #cb318e; color: #fff">35</i><span>SQL analítico</span></div>
+      <div class="seg" style="--m: 70" data-paso="5"><i style="--c: #7fc200">70</i><span>Taller de ejercicios</span></div>
+      <div class="seg seg--chica" style="--m: 15" data-paso="6"><i style="--c: #0a3bd1; color: #fff">15</i><span>Cierre</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · POR QUÉ HOY -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Ya consultas. Hoy ordenas.</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">De tablas sueltas a una base lista para analizar</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Modelar</b><span>Separar lo que se mide de lo que lo describe.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Limpiar una vez</b><span>Unir enero a abril y quitar repetidos en un solo lugar.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Preguntar</b><span>CTE y funciones de ventana sobre esa tabla limpia.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Y casi la mitad de la clase es tuya: para terminar los ejercicios que te falten.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 4 · MODELO: PORTADA -->
+  <section class="slide slide--naranja slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <span class="etiqueta">Primera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px; color: var(--negro)">Hechos y dimensiones</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto; color: var(--negro)">Una forma de ordenar los datos que usan casi todos los tableros.</p>
+  </section>
+
+  <!-- 5 · CONCEPTOS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Dos tipos de tabla</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Lo que ocurre y lo que lo describe</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Tabla de hechos</b><span>Un evento por fila: un préstamo. Trae fechas, cantidades y llaves.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Tablas de dimensión</b><span>Describen: el libro, el socio, el día. Una fila por cosa.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Llaves</b><span>libro_id y socio_id conectan el hecho con cada dimensión.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">En la biblioteca de Lucía ya lo tienes casi hecho: prestamos es el hecho; libros y socios, las dimensiones.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 6 · ESTRELLA -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Se le llama esquema en estrella</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">El hecho al centro, las dimensiones alrededor</h2>
+    <svg viewBox="0 0 1700 580" style="width: 1700px; margin-top: 6px" role="img" aria-label="Esquema en estrella: fact_prestamos al centro, unido a dim_libro por libro_id, a dim_socio por socio_id y a dim_fecha por fecha_prestamo">
+      <g stroke="#0a0a0a" stroke-width="5" stroke-linecap="round">
+        <line x1="400" y1="330" x2="575" y2="330"/>
+        <line x1="1125" y1="330" x2="1300" y2="330"/>
+        <line x1="850" y1="130" x2="850" y2="210"/>
+      </g>
+      <g font-size="28" font-weight="700" fill="#0a0a0a" text-anchor="middle">
+        <text x="487" y="308">libro_id</text>
+        <text x="1212" y="308">socio_id</text>
+        <text x="850" y="176" dx="130" text-anchor="start">fecha_prestamo</text>
+      </g>
+      <g font-size="30" font-weight="700" fill="#5a5f6e" text-anchor="middle">
+        <text x="420" y="364">1</text><text x="556" y="364">N</text>
+        <text x="1144" y="364">N</text><text x="1280" y="364">1</text>
+        <text x="822" y="152" text-anchor="end">1</text><text x="822" y="200" text-anchor="end">N</text>
+      </g>
+      <rect x="575" y="210" width="550" height="240" rx="18" fill="#ff7c1a"/>
+      <text x="850" y="278" text-anchor="middle" font-size="48" font-weight="700" fill="#0a0a0a">fact_prestamos</text>
+      <text x="850" y="332" text-anchor="middle" font-size="30" fill="#0a0a0a">prestamo_id</text>
+      <text x="850" y="372" text-anchor="middle" font-size="30" fill="#0a0a0a">libro_id · socio_id</text>
+      <text x="850" y="412" text-anchor="middle" font-size="30" fill="#0a0a0a">fecha_prestamo · fecha_devolucion</text>
+      <rect x="0" y="210" width="400" height="240" rx="18" fill="#cb318e"/>
+      <text x="200" y="278" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">dim_libro</text>
+      <text x="200" y="338" text-anchor="middle" font-size="30" fill="#fff">libro_id</text>
+      <text x="200" y="378" text-anchor="middle" font-size="30" fill="#fff">titulo · autor</text>
+      <text x="200" y="418" text-anchor="middle" font-size="30" fill="#fff">categoria · anio</text>
+      <rect x="1300" y="210" width="400" height="240" rx="18" fill="#7fc200"/>
+      <text x="1500" y="278" text-anchor="middle" font-size="46" font-weight="700" fill="#0a0a0a">dim_socio</text>
+      <text x="1500" y="338" text-anchor="middle" font-size="30" fill="#0a0a0a">socio_id</text>
+      <text x="1500" y="378" text-anchor="middle" font-size="30" fill="#0a0a0a">barrio · activo</text>
+      <text x="1500" y="418" text-anchor="middle" font-size="30" fill="#0a0a0a">fecha_alta</text>
+      <rect x="600" y="0" width="500" height="130" rx="18" fill="#0a3bd1"/>
+      <text x="850" y="62" text-anchor="middle" font-size="46" font-weight="700" fill="#fff">dim_fecha</text>
+      <text x="850" y="104" text-anchor="middle" font-size="28" fill="#fff">opcional · día, mes, año</text>
+      <text x="850" y="526" text-anchor="middle" font-size="32" fill="#2b2f3a">1 = una fila por cosa  ·  N = muchas filas del hecho apuntan a ella</text>
+    </svg>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 7 · GRANO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">La decisión más importante</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Define el grano antes de escribir SQL</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 440px 1fr"><i>Grano</i><span>Qué representa una fila. En nuestro hecho: <b>un préstamo</b></span></div>
+      <div data-paso="2" style="grid-template-columns: 440px 1fr"><i>Si se mezcla</i><span>Un socio con dos filas por préstamo hace que sumes de más sin darte cuenta</span></div>
+      <div data-paso="3" style="grid-template-columns: 440px 1fr"><i>Prueba rápida</i><span>COUNT(*) contra COUNT(DISTINCT prestamo_id): deben ser iguales</span></div>
+      <div data-paso="4" style="grid-template-columns: 440px 1fr"><i>Los repetidos de abril</i><span>Son una fila que rompe el grano. Se quitan al construir el hecho</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 8 · DIMENSIONES -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Las dimensiones salen casi sin trabajo</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Una tabla por cosa que describes</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px"><span class="h">CREATE OR REPLACE TABLE</span> `biblioteca.dim_libro` <span class="h">AS</span>
+<span class="h">SELECT</span> libro_id, titulo, autor, categoria, anio
+<span class="h">FROM</span> `biblioteca.libros`;
+
+<span class="h">CREATE OR REPLACE TABLE</span> `biblioteca.dim_socio` <span class="h">AS</span>
+<span class="h">SELECT</span> socio_id, barrio, fecha_alta, activo
+<span class="h">FROM</span> `biblioteca.socios`;</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Parece repetir lo que ya tienes. La ganancia es el <b>nombre</b> y la <b>regla</b>: dim_ es descripción, fact_ es evento.</p>
+  </section>
+
+  <!-- 9 · HECHO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">El hecho: aquí sí hay trabajo</span>
+    <h2 class="titulo titulo--sm" style="font-size: 56px">Une, convierte y quita repetidos una sola vez</h2>
+    <div class="consola" style="margin-top: 18px; font-size: 23px"><span class="h">CREATE OR REPLACE TABLE</span> `biblioteca.fact_prestamos` <span class="h">AS</span>
+<span class="h">WITH</span> todos <span class="h">AS</span> (
+  <span class="h">SELECT</span> prestamo_id, socio_id, libro_id, fecha_prestamo, fecha_devolucion
+  <span class="h">FROM</span> `biblioteca.prestamos`
+  <span class="h">UNION ALL</span>
+  <span class="h">SELECT</span> prestamo_id, socio_id, libro_id,
+         <span class="v">SAFE.PARSE_DATE</span>('%d/%m/%Y', fecha_prestamo),
+         <span class="v">SAFE.PARSE_DATE</span>('%d/%m/%Y', fecha_devolucion)
+  <span class="h">FROM</span> `biblioteca.prestamos_abril`
+), numerados <span class="h">AS</span> (
+  <span class="h">SELECT</span> *, <span class="h">ROW_NUMBER</span>() <span class="h">OVER</span> (<span class="h">PARTITION BY</span> prestamo_id <span class="h">ORDER BY</span> fecha_prestamo) <span class="h">AS</span> n
+  <span class="h">FROM</span> todos
+)
+<span class="h">SELECT</span> * <span class="h">EXCEPT</span> (n) <span class="h">FROM</span> numerados <span class="h">WHERE</span> n = 1;</div>
+    <p class="nota" style="margin-top: 18px; color: #e6e7ea">Deberías obtener <b>3388 filas</b>: 2528 de enero a marzo y 860 de abril sin repetidos.</p>
+  </section>
+
+  <!-- 10 · TU TURNO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Modelo dimensional"></div>
+    <span class="etiqueta">Ahora tú · 15 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Crea tu modelo en estrella</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Crea <b>dim_libro</b> y <b>dim_socio</b>.</span></li>
+          <li><span>Crea <b>fact_prestamos</b> con la consulta de la lámina.</span></li>
+          <li><span>Comprueba: <b>COUNT(*)</b> = <b>COUNT(DISTINCT prestamo_id)</b> = 3388.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">Si no te cuadra, pregunta: casi siempre es el formato de la fecha de abril.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="900">15:00</div>
+    </div>
+  </section>
+
+  <!-- 11 · PAUSA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 3" data-nombre="3 · Pausa"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Pausa</span>
+    <div class="reloj" style="font-size: 330px; margin-top: 30px" data-segundos="600">10:00</div>
+    <p class="sub" style="margin-top: auto">Aléjate de la pantalla. Al volver, consultamos sobre tu modelo.</p>
+  </section>
+
+  <!-- 12 · SQL ANALÍTICO: PORTADA -->
+  <section class="slide slide--magenta slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · SQL analítico"></div>
+    <span class="etiqueta">Segunda parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px">Preguntas en pasos</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">CTE para ordenar la consulta y funciones de ventana para comparar filas.</p>
+  </section>
+
+  <!-- 13 · CTE -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · SQL analítico"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">WITH: ponle nombre a cada paso</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Una CTE es una tabla temporal con nombre</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="h">WITH</span> por_libro <span class="h">AS</span> (
+  <span class="h">SELECT</span> libro_id, <span class="h">COUNT</span>(*) <span class="h">AS</span> prestamos
+  <span class="h">FROM</span> `biblioteca.fact_prestamos`
+  <span class="h">GROUP BY</span> libro_id
+)
+<span class="h">SELECT</span> l.titulo, p.prestamos
+<span class="h">FROM</span> por_libro <span class="h">AS</span> p
+<span class="h">JOIN</span> `biblioteca.dim_libro` <span class="h">AS</span> l <span class="h">USING</span> (libro_id)
+<span class="h">ORDER BY</span> p.prestamos <span class="h">DESC</span>;</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Primero cuentas, luego pones el título. Cada paso se puede probar solo antes de seguir.</p>
+  </section>
+
+  <!-- 14 · VENTANA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · SQL analítico"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">OVER: mirar las otras filas sin perderlas</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Una función de ventana</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="m">-- el número de préstamo de cada socio, en orden</span>
+<span class="h">SELECT</span> socio_id, fecha_prestamo,
+  <span class="h">ROW_NUMBER</span>() <span class="h">OVER</span> (
+    <span class="h">PARTITION BY</span> socio_id
+    <span class="h">ORDER BY</span> fecha_prestamo
+  ) <span class="h">AS</span> n_prestamo
+<span class="h">FROM</span> `biblioteca.fact_prestamos`
+<span class="h">ORDER BY</span> socio_id, n_prestamo
+<span class="h">LIMIT</span> 20;</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">A diferencia de GROUP BY, <b>no colapsa las filas</b>: cada préstamo sigue ahí, con un dato más.</p>
+  </section>
+
+  <!-- 15 · CATÁLOGO DE VENTANAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · SQL analítico"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Las que usarás en el taller</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cuatro herramientas, una idea</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 500px 1fr"><i>ROW_NUMBER()</i><span>Numera dentro de un grupo. Sirve para «los 3 primeros» y para quitar repetidos</span></div>
+      <div data-paso="2" style="grid-template-columns: 500px 1fr"><i>LAG(col)</i><span>El valor de la fila anterior. Sirve para comparar un mes con el anterior</span></div>
+      <div data-paso="3" style="grid-template-columns: 500px 1fr"><i>SUM(col) OVER (…)</i><span>Un acumulado que crece fila a fila</span></div>
+      <div data-paso="4" style="grid-template-columns: 500px 1fr"><i>AVG(col) OVER (… ROWS …)</i><span>Un promedio móvil sobre las últimas N filas</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 16 · REGLA DE ORO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · SQL analítico"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">El error que más verás</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">No puedes filtrar una ventana en el mismo SELECT</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Calcula en una CTE</b><span>La ventana va en un WITH, con su alias: AS n.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Filtra afuera</b><span>En el SELECT siguiente: WHERE n &lt;= 3.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Prueba cada paso</b><span>Ejecuta la CTE sola antes de agregar el filtro.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Si ves «Analytic function is not allowed in WHERE», es esto.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 17 · TALLER: PORTADA -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Taller"></div>
+    <span class="etiqueta">Tercera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px">Tu taller de ejercicios</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">Termina lo que te falta y avanza al ritmo que puedas.</p>
+  </section>
+
+  <!-- 18 · DÓNDE VAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Elige tu punto de partida</span>
+    <h2 class="titulo" style="font-size: 76px">¿Dónde vas?</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Te faltan de la primera tanda</h3><p>Ejercicios 1 a 15 en ejercicios.md. Empieza por el primero sin terminar.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>La primera ya está</h3><p>Ejercicios 16 a 23 en ejercicios-avanzados.md: CTE y ventanas.</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Vas adelantado</h3><p>Ejercicios 24 a 27: combinar, diagnosticar y el informe por barrio.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 19 · CÓMO TRABAJAR -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Reglas del taller</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cómo sacarle provecho a la hora y diez</h2>
+    <ul class="checks" style="font-size: 36px; gap: 18px; margin-top: 26px">
+      <li data-paso="1"><span>Escribe cada consulta en respuestas.sql<small>Con un comentario por ejercicio: es lo que entregas</small></span></li>
+      <li data-paso="2"><span>Usa tu fact_prestamos cuando te sirva<small>Te ahorra el UNION y los repetidos de abril</small></span></li>
+      <li data-paso="3"><span>Compara con la cifra de control<small>Si no coincide, revisa el grano antes de pedir ayuda</small></span></li>
+      <li data-paso="4"><span>Atascado 10 minutos, levanta la mano<small>Pasa también si tu compañero ya lo resolvió: pregúntale</small></span></li>
+    </ul>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 20 · CIFRAS DE CONTROL -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Para saber si vas bien</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cifras de control</h2>
+    <table class="tabla" style="font-size: 30px">
+      <tr><th>Ejercicio</th><th>Debe salir</th></tr>
+      <tr><td>17</td><td>33 socios, todos inactivos</td></tr>
+      <tr><td>18</td><td>15 libros; el primero es «Dune» con 321</td></tr>
+      <tr><td>21</td><td>Enero 879, febrero 795, marzo 854</td></tr>
+      <tr><td>22</td><td>31 días con préstamos en enero; el máximo en un día es 40</td></tr>
+      <tr><td>24 y 25</td><td>900 registros de abril son 860 préstamos distintos</td></tr>
+      <tr><td>26</td><td>Aparecen 7 libros; dos sin préstamos de enero a marzo</td></tr>
+    </table>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 21 · TU TURNO: TALLER -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Taller"></div>
+    <span class="etiqueta">Ahora tú · 70 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Resuelve y guarda</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Retoma tu <b>primer ejercicio pendiente</b>.</span></li>
+          <li><span>Compara con la <b>cifra de control</b>.</span></li>
+          <li><span>Sube tus consultas al <b>mismo PR</b> del taller 4.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">A la mitad, paro 3 minutos para ver dudas comunes.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="4200">70:00</div>
+    </div>
+  </section>
+
+  <!-- 22 · CIERRE -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <span class="etiqueta">Hoy ordenaste antes de preguntar</span>
+    <p class="enorme" data-paso="1" style="font-size: 110px; margin-top: 30px">Un hecho y sus dimensiones.</p>
+    <p class="enorme" data-paso="2" style="font-size: 110px">Consultas en pasos.</p>
+    <p class="enorme" data-paso="3" style="font-size: 110px">Ejercicios que se cierran.</p>
+    <p class="sub" data-paso="4" style="margin-top: auto; font-size: 40px">Lo que no terminaste, termínalo a tu ritmo y súmalo al mismo PR.</p>
+  </section>
+
+  <!-- 23 · LO QUE SIGUE -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue</span>
+    <h2 class="titulo" style="font-size: 92px">Para llevarte</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Próxima sesión</h3><p>Automatización y pruebas: llevamos este modelo a un flujo que se ejecuta solo.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>En tu proyecto</h3><p>Dibuja tu propio hecho y sus dimensiones: ¿cuál es tu grano?</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Para el PR</h3><p>Entrega lo que tengas: cada commit nuevo se suma al mismo pull request.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 24 · GRACIAS -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 250px">Sesión 6 · Nivel intermedio</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 150px; line-height: 1">Gracias</h1>
+      <p class="docente">Preguntas y comentarios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+</div>
+<div class="progreso"></div>
+<script src="motor.js"></script>
+</body>
+</html>

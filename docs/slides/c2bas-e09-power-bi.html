@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 9 · Tu primer tablero en Power BI · EstudIA</title>
+<link rel="stylesheet" href="estudia.css">
+</head>
+<body>
+<div class="escenario">
+  <!-- 1 · PORTADA -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 130px">Nivel básico · Sesión 9</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 120px; line-height: 1.02">Tu primer tablero</h1>
+      <p class="docente" style="font-size: 44px">Del modelo que guardaste a un tablero en Power BI que responde preguntas</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+  <!-- 2 · HOJA DE RUTA -->
+  <section class="slide slide--azul slide--ruta">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Hoy, en tres horas</span>
+    <h2 class="titulo" style="font-size: 80px">Lo que haremos hoy</h2>
+    <div class="bt">
+      <div class="seg" style="--m: 25" data-paso="1"><i style="--c: #11c9ee">25</i><span>Inicio y datos</span></div>
+      <div class="seg" style="--m: 55" data-paso="2"><i style="--c: #ff7c1a">55</i><span>Power BI en vivo</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="3"><i style="--c: #9aa0b0">10</i><span>Pausa</span></div>
+      <div class="seg" style="--m: 70" data-paso="4"><i style="--c: #cb318e; color: #fff">70</i><span>Tu tablero</span></div>
+      <div class="seg seg--chica" style="--m: 20" data-paso="5"><i style="--c: #7fc200">20</i><span>Cierre</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · QUÉ ES UN TABLERO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y datos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Un tablero no es un adorno</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Responde preguntas en una sola pantalla</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Un modelo</b><span>El hecho y las dimensiones que ya guardaste.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Medidas</b><span>Los indicadores, escritos una vez y reutilizados.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Visuales</b><span>Pocos gráficos, cada uno con una pregunta.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Las cifras de hoy las conoces de la clase anterior: sirven para comprobar el tablero.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 4 · WINDOWS O MAC -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y datos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Antes de empezar</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Dos caminos, según tu computador</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 520px 1fr"><i>Windows</i><span>Power BI Desktop, gratis desde Microsoft Store. Es lo que haremos paso a paso</span></div>
+      <div data-paso="2" style="grid-template-columns: 520px 1fr"><i>Mac</i><span>Power BI Desktop no existe para Mac. Usa Looker Studio, gratis y en el navegador</span></div>
+      <div data-paso="3" style="grid-template-columns: 520px 1fr"><i>Misma idea</i><span>Cargas los CSV, defines indicadores y armas visuales. Cambian los botones, no el razonamiento</span></div>
+      <div data-paso="4" style="grid-template-columns: 520px 1fr"><i>Con quién</i><span>Si tienes Mac, siéntate con alguien de Windows para ver los pasos</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 5 · LOS DATOS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y datos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Lo que guardaste en la sesión anterior</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Un hecho y dos dimensiones</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 29px"><span class="v">datos/modelo/</span>
+├── fact_prestamos.csv    <span class="m"># 3388 filas: un préstamo por fila</span>
+├── dim_libro.csv         <span class="m"># 40 filas: un libro por fila</span>
+└── dim_socio.csv         <span class="m"># 120 filas: un socio por fila</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Si no los tienes, pídelos en el chat. Las fechas ya vienen limpias: la limpieza la hizo tu código con pandas.</p>
+  </section>
+
+  <!-- 6 · EN VIVO: PORTADA -->
+  <section class="slide slide--naranja slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <span class="etiqueta">Primera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px; color: var(--negro)">Del CSV al modelo</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto; color: var(--negro)">Lo hago yo en vivo y tú lo repites en tu Power BI.</p>
+  </section>
+
+  <!-- 7 · OBTENER DATOS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Paso 1 · Traer los tres archivos</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Obtener datos</h2>
+    <div class="pasos-grandes" style="gap: 14px; margin-top: 24px">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><div><b>Inicio → Obtener datos → Texto o CSV</b><span>Elige fact_prestamos.csv</span></div><em>1 min</em></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><div><b>Pulsa Transformar datos</b><span>Se abre el editor, donde revisas los tipos de cada columna</span></div><em>1 min</em></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><div><b>Repite con dim_libro y dim_socio</b><span>Cada archivo se vuelve una consulta con su nombre</span></div><em>3 min</em></div>
+      <div data-paso="4" style="--c: #0a3bd1"><i>4</i><div><b>Cerrar y aplicar</b><span>Las tres tablas quedan cargadas en el modelo</span></div><em>1 min</em></div>
+    </div>
+  </section>
+
+  <!-- 8 · TIPOS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Antes de cerrar el editor</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Revisa el tipo de cada columna</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 520px 1fr"><i>fecha_prestamo</i><span>Debe ser <b>Fecha</b>. Si es texto, no podrás agrupar por mes</span></div>
+      <div data-paso="2" style="grid-template-columns: 520px 1fr"><i>Las llaves</i><span>prestamo_id, libro_id y socio_id: <b>número entero</b>, para que la relación funcione</span></div>
+      <div data-paso="3" style="grid-template-columns: 520px 1fr"><i>dias_prestamo</i><span>Número entero, con vacíos: los préstamos aún abiertos</span></div>
+      <div data-paso="4" style="grid-template-columns: 520px 1fr"><i>El icono de la columna</i><span>Un 123 es número, un calendario es fecha, ABC es texto</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 9 · RELACIONES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Paso 2 · Conectar las tablas</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Las relaciones, en la vista Modelo</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>libro_id</b><span>Arrástralo de fact_prestamos a dim_libro.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>socio_id</b><span>Arrástralo de fact_prestamos a dim_socio.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Muchos a uno</b><span>Muchos préstamos para un libro o un socio. Dirección única.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Es el mismo modelo en estrella de la clase de SQL. Gracias a esas relaciones, un filtro por barrio mueve las cifras de los préstamos.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 10 · MEDIDAS: PORTADA -->
+  <section class="slide slide--magenta slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <span class="etiqueta">Segunda parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px">Medidas y visuales</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">Los indicadores se escriben una vez, con DAX.</p>
+  </section>
+
+  <!-- 11 · MEDIDAS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 3 · Modelado → Nueva medida</span>
+    <h2 class="titulo titulo--sm" style="font-size: 56px">Cinco medidas, cinco indicadores</h2>
+    <div class="consola" style="margin-top: 18px; font-size: 24px">Total préstamos = <span class="h">COUNTROWS</span>(fact_prestamos)
+
+Socios que prestaron = <span class="h">DISTINCTCOUNT</span>(fact_prestamos[socio_id])
+
+Préstamos por socio = <span class="h">DIVIDE</span>([Total préstamos], [Socios que prestaron])
+
+Sin devolver = <span class="h">CALCULATE</span>(<span class="h">COUNTROWS</span>(fact_prestamos),
+    fact_prestamos[fecha_devolucion] = <span class="h">BLANK</span>())
+
+Tasa de devolución = <span class="h">DIVIDE</span>([Total préstamos] - [Sin devolver], [Total préstamos])</div>
+    <p class="nota" style="margin-top: 18px; color: #e6e7ea">Si Power BI marca error en una coma, prueba con <b>punto y coma</b>: depende de la configuración regional. La última medida se formatea como <b>porcentaje</b>.</p>
+  </section>
+
+  <!-- 12 · COMPROBAR MEDIDAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Un indicador sin comprobar es una opinión</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Pon cada medida en una tarjeta y compara</h2>
+    <table class="tabla" style="font-size: 30px; margin-top: 14px">
+      <tr><th>Medida</th><th>Debe salir</th></tr>
+      <tr><td>Total préstamos</td><td>3388</td></tr>
+      <tr><td>Socios que prestaron</td><td>87</td></tr>
+      <tr><td>Préstamos por socio</td><td>38,9</td></tr>
+      <tr><td>Sin devolver</td><td>579</td></tr>
+      <tr><td>Tasa de devolución</td><td>82,9 %</td></tr>
+    </table>
+    <p class="nota" style="margin-top: 26px">Son las mismas cifras que calculaste con pandas. Si una no coincide, el error está en la medida o en las relaciones.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 13 · VISUALES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Paso 4 · Cada visual, una pregunta</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Qué gráfico para qué pregunta</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 520px 1fr"><i>Tarjeta</i><span>¿Cuántos? Una cifra grande: total, tasa, sin devolver</span></div>
+      <div data-paso="2" style="grid-template-columns: 520px 1fr"><i>Barras horizontales</i><span>¿Cuál es mayor? Préstamos por categoría, de mayor a menor</span></div>
+      <div data-paso="3" style="grid-template-columns: 520px 1fr"><i>Línea</i><span>¿Cómo cambia en el tiempo? Préstamos por mes</span></div>
+      <div data-paso="4" style="grid-template-columns: 520px 1fr"><i>Segmentación</i><span>¿Y solo en este barrio? Un filtro que mueve todo el tablero</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 14 · BUEN TABLERO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Power BI en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que separa un tablero útil de uno decorado</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cuatro reglas para tu página</h2>
+    <ul class="checks" style="font-size: 36px; gap: 18px; margin-top: 26px">
+      <li data-paso="1"><span>El título afirma lo que se ve<small>«Novela y ciencia ficción concentran más del 60 % de los préstamos», no «Gráfico 1»</small></span></li>
+      <li data-paso="2"><span>Las tarjetas arriba, los gráficos debajo<small>Primero la cifra, luego el detalle</small></span></li>
+      <li data-paso="3"><span>Un color para lo que importa, el resto en gris<small>Si todo está resaltado, nada lo está</small></span></li>
+      <li data-paso="4"><span>Sin 3D y sin pasteles de muchas porciones<small>Las barras ordenadas se leen mejor</small></span></li>
+    </ul>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 15 · PAUSA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 3" data-nombre="3 · Pausa"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Pausa</span>
+    <div class="reloj" style="font-size: 330px; margin-top: 30px" data-segundos="600">10:00</div>
+    <p class="sub" style="margin-top: auto">Aléjate de la pantalla. Al volver, armas tu propio tablero.</p>
+  </section>
+
+  <!-- 16 · TU TABLERO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Tu tablero"></div>
+    <span class="etiqueta">Ahora tú · 70 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 56px">Arma tu tablero de la biblioteca</h2>
+        <ol class="lista lista--num" style="font-size: 31px; gap: 14px; margin-top: 22px">
+          <li><span><b>Carga</b> los tres CSV y crea las <b>relaciones</b>.</span></li>
+          <li><span>Escribe las <b>cinco medidas</b> y comprueba sus cifras.</span></li>
+          <li><span>Haz <b>cuatro tarjetas</b>, barras por categoría y línea por mes.</span></li>
+          <li><span>Agrega una <b>segmentación</b> por barrio y un <b>título que afirme</b>.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 28px; margin-top: 20px">Guarda el archivo .pbix: es lo que entregas.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="4200">70:00</div>
+    </div>
+  </section>
+
+  <!-- 17 · CIFRAS DE CONTROL -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Tu tablero"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Para saber si tus visuales van bien</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Qué debes ver en los gráficos</h2>
+    <table class="tabla" style="font-size: 30px; margin-top: 14px">
+      <tr><th>Visual</th><th>Debe mostrar</th></tr>
+      <tr><td>Barras por categoría</td><td>Novela 1145, Ciencia ficción 1007, Infantil 454</td></tr>
+      <tr><td>Línea por mes</td><td>Enero 879, febrero 795, marzo 854, abril 860</td></tr>
+      <tr><td>Segmentación: El Mirador</td><td>560 préstamos en total</td></tr>
+      <tr><td>Segmentación: Altos del Sol</td><td>842 préstamos en total</td></tr>
+    </table>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 18 · ERRORES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Tu tablero"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Si algo no se ve bien</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Los problemas más comunes</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 560px 1fr"><i>Todos los barrios dan lo mismo</i><span>Falta la relación con dim_socio, o va en la dirección equivocada</span></div>
+      <div data-paso="2" style="grid-template-columns: 560px 1fr"><i>No puedo agrupar por mes</i><span>fecha_prestamo quedó como texto: corrígela en Transformar datos</span></div>
+      <div data-paso="3" style="grid-template-columns: 560px 1fr"><i>Aparece «(En blanco)»</i><span>Hay llaves sin pareja, o un tipo de dato distinto entre las dos tablas</span></div>
+      <div data-paso="4" style="grid-template-columns: 560px 1fr"><i>La medida da un error</i><span>Revisa los nombres de tabla y columna, y las comas o puntos y comas</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 19 · TU PROYECTO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue para tu proyecto</span>
+    <h2 class="titulo" style="font-size: 82px">De tu fuente a tu tablero</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Limpia con pandas</h3><p>Deja la fuente sin repetidos y con fechas reales; guárdala con to_csv.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>Define el modelo</h3><p>¿Cuál es el hecho y cuáles las dimensiones de tu proyecto?</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Mide y comprueba</h3><p>Escribe tus medidas y confirma una cifra con una segunda forma de contarla.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 20 · CIERRE -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cierre"></div>
+    <span class="etiqueta">Hoy tus datos se volvieron un tablero</span>
+    <p class="enorme" data-paso="1" style="font-size: 110px; margin-top: 30px">Un modelo conectado.</p>
+    <p class="enorme" data-paso="2" style="font-size: 110px">Medidas comprobadas.</p>
+    <p class="enorme" data-paso="3" style="font-size: 110px">Un título que afirma.</p>
+    <p class="sub" data-paso="4" style="margin-top: auto; font-size: 40px">Termina tu tablero a tu ritmo y guarda el archivo .pbix.</p>
+  </section>
+
+  <!-- 21 · LO QUE SIGUE -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue</span>
+    <h2 class="titulo" style="font-size: 92px">Para llevarte</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Próxima sesión</h3><p>Un vistazo al machine learning: tu primer modelo y sus límites.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>Instala scikit-learn</h3><p>En tu entorno de Python: pip install scikit-learn.</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Termina tu tablero</h3><p>Lo que no alcanzaste, a tu ritmo.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 22 · GRACIAS -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 250px">Sesión 9 · Nivel básico</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 150px; line-height: 1">Gracias</h1>
+      <p class="docente">Preguntas y comentarios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+</div>
+<div class="progreso"></div>
+<script src="motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 7 · Tus datos en Python con pandas · EstudIA</title>
+<link rel="stylesheet" href="estudia.css">
+</head>
+<body>
+<div class="escenario">
+  <!-- 1 · PORTADA -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 130px">Nivel básico · Sesión 7</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 120px; line-height: 1.02">Tus datos en Python</h1>
+      <p class="docente" style="font-size: 44px">Lee, revisa y limpia datos con pandas, y mira la fuente de tu proyecto</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+  <!-- 2 · HOJA DE RUTA -->
+  <section class="slide slide--azul slide--ruta">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Hoy, en tres horas</span>
+    <h2 class="titulo" style="font-size: 80px">Lo que haremos hoy</h2>
+    <div class="bt">
+      <div class="seg" style="--m: 35" data-paso="1"><i style="--c: #11c9ee">35</i><span>Inicio y entorno</span></div>
+      <div class="seg" style="--m: 45" data-paso="2"><i style="--c: #ff7c1a">45</i><span>pandas en vivo</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="3"><i style="--c: #9aa0b0">10</i><span>Pausa</span></div>
+      <div class="seg" style="--m: 40" data-paso="4"><i style="--c: #cb318e; color: #fff">40</i><span>Taller: biblioteca</span></div>
+      <div class="seg" style="--m: 35" data-paso="5"><i style="--c: #7fc200">35</i><span>Tu proyecto</span></div>
+      <div class="seg seg--chica" style="--m: 15" data-paso="6"><i style="--c: #0a3bd1; color: #fff">15</i><span>Cierre</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · POR QUÉ HOY -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que hiciste con SQL, ahora con código</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Tres pasos con los datos de Lucía</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Leer</b><span>Traer un CSV a una tabla de pandas.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Revisar y limpiar</b><span>Vacíos, repetidos y fechas escritas como texto.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Preguntar</b><span>Contar, agrupar y unir, igual que en BigQuery.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Hoy no hay nube ni cuentas: solo tu computador, Python y los CSV.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 4 · SQL ↔ PANDAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Ya lo sabes, con otro nombre</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">De SQL a pandas</h2>
+    <table class="tabla" style="font-size: 28px; margin-top: 10px">
+      <tr><th>En SQL</th><th>En pandas</th></tr>
+      <tr><td>SELECT col1, col2</td><td>tabla[["col1", "col2"]]</td></tr>
+      <tr><td>WHERE categoria = 'Novela'</td><td>tabla[tabla["categoria"] == "Novela"]</td></tr>
+      <tr><td>COUNT(*) / COUNT(DISTINCT x)</td><td>len(tabla) / tabla["x"].nunique()</td></tr>
+      <tr><td>GROUP BY</td><td>tabla.groupby("col").size()</td></tr>
+      <tr><td>JOIN … USING (libro_id)</td><td>tabla.merge(otra, on="libro_id")</td></tr>
+      <tr><td>ORDER BY … DESC</td><td>tabla.sort_values("col", ascending=False)</td></tr>
+      <tr><td>PARSE_DATE</td><td>pd.to_datetime(col, format=…)</td></tr>
+    </table>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 5 · ENTORNO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Antes de empezar, comprueba tu entorno</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Tres comandos en la terminal</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 30px"><span class="m"># 1 · ¿Tienes Python?</span>
+python --version
+
+<span class="m"># 2 · Instala pandas y Jupyter (una sola vez)</span>
+pip install pandas ipykernel
+
+<span class="m"># 3 · ¿Se importa sin error?</span>
+python -c "import pandas; print(pandas.__version__)"</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">En Windows, si «python» no se reconoce, prueba <b>py</b>. En Mac, <b>python3</b>. Si algo falla, trabaja con tu compañero y lo resolvemos en la pausa.</p>
+  </section>
+
+  <!-- 6 · CUADERNO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Paso 2 · Tu lugar de trabajo</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Una carpeta, los CSV y un cuaderno</h2>
+    <div class="pasos-grandes" style="gap: 14px; margin-top: 24px">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><div><b>Crea una carpeta clase-07</b><span>Y dentro, una carpeta datos con los cuatro CSV de la biblioteca</span></div><em>3 min</em></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><div><b>Ábrela en VS Code</b><span>Archivo → Abrir carpeta</span></div><em>1 min</em></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><div><b>Crea un cuaderno</b><span>Nuevo archivo → Jupyter Notebook, y guárdalo como biblioteca.ipynb</span></div><em>2 min</em></div>
+      <div data-paso="4" style="--c: #0a3bd1"><i>4</i><div><b>Elige el kernel de Python</b><span>Arriba a la derecha, el mismo donde instalaste pandas</span></div><em>2 min</em></div>
+    </div>
+  </section>
+
+  <!-- 7 · TU TURNO: ENTORNO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <span class="etiqueta">Ahora tú · 15 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Deja el entorno listo</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Verifica <b>Python</b> y <b>pandas</b>.</span></li>
+          <li><span>Crea la carpeta con <b>datos</b> y el cuaderno.</span></li>
+          <li><span>En una celda: <b>import pandas as pd</b> y ejecútala.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">Si no aparece ningún error, ya estás listo.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="900">15:00</div>
+    </div>
+  </section>
+
+  <!-- 8 · PANDAS: PORTADA -->
+  <section class="slide slide--naranja slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <span class="etiqueta">Primera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px; color: var(--negro)">Leer, revisar, limpiar</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto; color: var(--negro)">Lo hago yo en vivo y tú lo repites en tu cuaderno.</p>
+  </section>
+
+  <!-- 9 · LEER -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 1 · Leer</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Del CSV a una tabla de pandas</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px"><span class="h">import</span> pandas <span class="h">as</span> pd
+
+libros = pd.read_csv(<span class="v">"datos/libros.csv"</span>)
+socios = pd.read_csv(<span class="v">"datos/socios.csv"</span>)
+prestamos = pd.read_csv(<span class="v">"datos/prestamos.csv"</span>)
+abril = pd.read_csv(<span class="v">"datos/prestamos_abril.csv"</span>)
+
+prestamos.head()    <span class="m"># primeras 5 filas</span>
+prestamos.shape     <span class="m"># (filas, columnas)</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Debes ver <b>(2528, 5)</b> en prestamos y <b>(900, 5)</b> en abril: las mismas filas que contaste en BigQuery.</p>
+  </section>
+
+  <!-- 10 · REVISAR -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 2 · Antes de preguntar, saber qué hay</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Tipos, vacíos y repetidos</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px">abril.dtypes                          <span class="m"># ¿fecha o texto?</span>
+abril.isna().sum()                    <span class="m"># vacíos por columna</span>
+abril.duplicated(subset=<span class="v">"prestamo_id"</span>).sum()</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Las fechas salen como <b>object</b>: pandas las leyó como texto. Y hay <b>40 repetidos</b> en abril: el mismo problema que le costó a Lucía.</p>
+  </section>
+
+  <!-- 11 · REPETIDOS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 3 · Limpiar los repetidos</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Una fila por préstamo</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px">abril = abril.drop_duplicates(subset=<span class="v">"prestamo_id"</span>)
+abril.shape      <span class="m"># (860, 5)</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Siempre <b>vuelve a contar</b>: 900 menos 40 deben dar 860. Si no, algo se quedó en el camino.</p>
+  </section>
+
+  <!-- 12 · FECHAS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 4 · Las fechas son texto</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Dile a pandas el formato</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">for</span> columna <span class="h">in</span> [<span class="v">"fecha_prestamo"</span>, <span class="v">"fecha_devolucion"</span>]:
+    abril[columna] = pd.to_datetime(abril[columna], format=<span class="v">"%d/%m/%Y"</span>)
+    prestamos[columna] = pd.to_datetime(prestamos[columna])
+
+abril.dtypes      <span class="m"># ahora: datetime64</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Sin el <b>formato</b>, pandas adivina: «05/04/2026» podría leerse como 4 de mayo. Es el mismo PARSE_DATE de SQL.</p>
+  </section>
+
+  <!-- 13 · UNIR -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 5 · Juntar los meses</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Enero a abril en una sola tabla</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px">todos = pd.concat([prestamos, abril], ignore_index=<span class="h">True</span>)
+
+len(todos)                          <span class="m"># 3388</span>
+todos[<span class="v">"prestamo_id"</span>].is_unique        <span class="m"># True</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">2528 de enero a marzo más 860 de abril: <b>3388</b>. Es el UNION ALL de SQL, y <b>is_unique</b> confirma que no quedaron repetidos.</p>
+  </section>
+
+  <!-- 14 · PREGUNTAR -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 6 · Preguntar</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Unir con libros y agrupar</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px">todos[<span class="v">"mes"</span>] = todos[<span class="v">"fecha_prestamo"</span>].dt.to_period(<span class="v">"M"</span>)
+todos.groupby(<span class="v">"mes"</span>).size()
+
+con_libro = todos.merge(libros, on=<span class="v">"libro_id"</span>, how=<span class="v">"left"</span>)
+(con_libro.groupby(<span class="v">"categoria"</span>).size()
+          .sort_values(ascending=<span class="h">False</span>).head(3))</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Es el GROUP BY y el JOIN de la clase de SQL. Mismas preguntas, misma respuesta.</p>
+  </section>
+
+  <!-- 15 · UN VACÍO SIGNIFICA ALGO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">No todo vacío es un error</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Antes de borrar un vacío, pregunta qué significa</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 520px 1fr"><i>fecha_devolucion vacía</i><span>El libro aún no se devuelve: el préstamo sigue abierto. Es información, no un daño</span></div>
+      <div data-paso="2" style="grid-template-columns: 520px 1fr"><i>Si lo borras</i><span>Pierdes los préstamos abiertos y el promedio de días sale distinto</span></div>
+      <div data-paso="3" style="grid-template-columns: 520px 1fr"><i>Si lo dejas</i><span>Los cálculos de días lo ignoran solos: dias.mean() salta los vacíos</span></div>
+      <div data-paso="4" style="grid-template-columns: 520px 1fr"><i>La regla</i><span>Decide con quien conoce el dato, y deja escrita la decisión</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 16 · PAUSA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 3" data-nombre="3 · Pausa"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Pausa</span>
+    <div class="reloj" style="font-size: 330px; margin-top: 30px" data-segundos="600">10:00</div>
+    <p class="sub" style="margin-top: auto">Aléjate de la pantalla. Al volver, es tu turno de escribir código.</p>
+  </section>
+
+  <!-- 17 · TALLER BIBLIOTECA -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller: biblioteca"></div>
+    <span class="etiqueta">La biblioteca de Lucía · 40 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 56px">Repite el recorrido en tu cuaderno</h2>
+        <ol class="lista lista--num" style="font-size: 32px; gap: 16px; margin-top: 22px">
+          <li><span><b>Lee</b> los cuatro CSV y revisa sus formas.</span></li>
+          <li><span><b>Limpia</b> abril: repetidos y fechas.</span></li>
+          <li><span><b>Junta</b> los meses y comprueba las 3388 filas.</span></li>
+          <li><span><b>Responde</b> las tres preguntas de la lámina siguiente.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 28px; margin-top: 20px">Escribe tú el código sin copiar: así se aprende. Guarda el cuaderno.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="2400">40:00</div>
+    </div>
+  </section>
+
+  <!-- 18 · PREGUNTAS Y CIFRAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller: biblioteca"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Para saber si vas bien</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Tres preguntas y su cifra de control</h2>
+    <table class="tabla" style="font-size: 30px">
+      <tr><th>Pregunta</th><th>Debe salir</th></tr>
+      <tr><td>¿Cuántos préstamos por mes?</td><td>Enero 879, febrero 795, marzo 854 y abril 860</td></tr>
+      <tr><td>¿Qué categoría tiene más préstamos?</td><td>Novela, con 1145</td></tr>
+      <tr><td>¿Cuántos préstamos siguen sin devolverse?</td><td>579 (fecha_devolucion vacía)</td></tr>
+    </table>
+    <p class="nota" style="margin-top: 26px">Para la tercera: <b>todos["fecha_devolucion"].isna().sum()</b>. Si tu cifra difiere, revisa el paso en que perdiste o duplicaste filas.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 19 · ERRORES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller: biblioteca"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Si el código no corre</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Los errores más comunes</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 540px 1fr"><i>FileNotFoundError</i><span>La ruta no coincide. Revisa que la carpeta datos esté junto al cuaderno</span></div>
+      <div data-paso="2" style="grid-template-columns: 540px 1fr"><i>KeyError: 'fecha'</i><span>Una columna mal escrita. Mira tabla.columns</span></div>
+      <div data-paso="3" style="grid-template-columns: 540px 1fr"><i>ValueError al convertir fechas</i><span>El formato no coincide con el texto. Prueba con format="%d/%m/%Y"</span></div>
+      <div data-paso="4" style="grid-template-columns: 540px 1fr"><i>El resultado no cambia</i><span>Olvidaste asignar: abril = abril.drop_duplicates(…)</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 20 · TU PROYECTO: PORTADA -->
+  <section class="slide slide--magenta slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Tu proyecto"></div>
+    <span class="etiqueta">Tercera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px">Ahora, tus datos</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">Las mismas líneas, sobre la fuente de tu proyecto.</p>
+  </section>
+
+  <!-- 21 · LAS CINCO PREGUNTAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Tu proyecto"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Un primer reconocimiento</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cinco preguntas para cualquier fuente</h2>
+    <ul class="checks" style="font-size: 36px; gap: 18px; margin-top: 26px">
+      <li data-paso="1"><span>¿Cuántas filas y columnas tiene?<small>tabla.shape</small></span></li>
+      <li data-paso="2"><span>¿De qué tipo es cada columna?<small>tabla.dtypes: ¿hay fechas o números escritos como texto?</small></span></li>
+      <li data-paso="3"><span>¿Dónde hay vacíos?<small>tabla.isna().sum()</small></span></li>
+      <li data-paso="4"><span>¿Hay filas repetidas?<small>tabla.duplicated().sum()</small></span></li>
+      <li data-paso="5"><span>¿Qué representa una fila?<small>Ese es el grano: debes poder decirlo en una frase</small></span></li>
+    </ul>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 22 · TU TURNO: PROYECTO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Tu proyecto"></div>
+    <span class="etiqueta">Ahora tú, con tu grupo · 35 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Mira la fuente de tu proyecto</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Lee el archivo con <b>pd.read_csv</b> (o read_excel).</span></li>
+          <li><span>Responde las <b>cinco preguntas</b> en el cuaderno.</span></li>
+          <li><span>Anota <b>tres hallazgos</b> de calidad.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">Esos hallazgos sirven para tu brief y tu modelo de datos. Si aún no tienes los datos, dilo y buscamos juntos.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="2100">35:00</div>
+    </div>
+  </section>
+
+  <!-- 23 · CIERRE -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <span class="etiqueta">Hoy pasaste de preguntar a limpiar</span>
+    <p class="enorme" data-paso="1" style="font-size: 110px; margin-top: 30px">Datos leídos con código.</p>
+    <p class="enorme" data-paso="2" style="font-size: 110px">Repetidos y fechas resueltos.</p>
+    <p class="enorme" data-paso="3" style="font-size: 110px">Tu fuente, ya mirada.</p>
+    <p class="sub" data-paso="4" style="margin-top: auto; font-size: 40px">Guarda tu cuaderno: lo retomamos en la próxima sesión.</p>
+  </section>
+
+  <!-- 24 · LO QUE SIGUE -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue</span>
+    <h2 class="titulo" style="font-size: 92px">Para llevarte</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Próxima sesión</h3><p>Indicadores y comprobación: calculamos cifras y verificamos que sean correctas.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>En tu proyecto</h3><p>Termina las cinco preguntas con tu fuente y lleva los hallazgos a tu brief.</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>En Platzi</h3><p>El módulo de transformaciones con pandas refuerza lo de hoy.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 25 · GRACIAS -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 250px">Sesión 7 · Nivel básico</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 150px; line-height: 1">Gracias</h1>
+      <p class="docente">Preguntas y comentarios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+</div>
+<div class="progreso"></div>
+<script src="motor.js"></script>
+</body>
+</html>

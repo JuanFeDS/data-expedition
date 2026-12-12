@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 8 · Taller de pandas: indicadores y comprobación · EstudIA</title>
+<link rel="stylesheet" href="estudia.css">
+</head>
+<body>
+<div class="escenario">
+  <!-- 1 · PORTADA -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 130px">Nivel básico · Sesión 8</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 120px; line-height: 1.02">Taller de pandas</h1>
+      <p class="docente" style="font-size: 44px">Limpia, une y mide los datos de la biblioteca, y comprueba que tus cifras sean correctas</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+  <!-- 2 · HOJA DE RUTA -->
+  <section class="slide slide--azul slide--ruta">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Hoy, en tres horas</span>
+    <h2 class="titulo" style="font-size: 80px">Lo que haremos hoy</h2>
+    <div class="bt">
+      <div class="seg" style="--m: 30" data-paso="1"><i style="--c: #11c9ee">30</i><span>Inicio y repaso</span></div>
+      <div class="seg" style="--m: 30" data-paso="2"><i style="--c: #ff7c1a">30</i><span>Lo nuevo, en vivo</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="3"><i style="--c: #9aa0b0">10</i><span>Pausa</span></div>
+      <div class="seg" style="--m: 80" data-paso="4"><i style="--c: #cb318e; color: #fff">80</i><span>Taller</span></div>
+      <div class="seg" style="--m: 20" data-paso="5"><i style="--c: #7fc200">20</i><span>Desafío o proyecto</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="6"><i style="--c: #0a3bd1; color: #fff">10</i><span>Cierre</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · DÓNDE ESTAMOS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y repaso"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Ya viste lo básico. Hoy lo practicas.</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Tres pasos para un número confiable</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Limpiar</b><span>Repetidos, fechas escritas como texto, vacíos.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Unir y agrupar</b><span>Juntar tablas y contar por mes, categoría o barrio.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Medir y comprobar</b><span>Calcular indicadores y confirmar que cuadran.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Los datos son los mismos de la clase de SQL: ya conoces las respuestas. Sirven para saber si tu código está bien.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 4 · LO VISTO Y LO NUEVO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y repaso"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que ya viste y lo que falta</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">De la guía rápida al taller</h2>
+    <table class="tabla" style="font-size: 30px; margin-top: 14px">
+      <tr><th>Ya lo viste</th><th>Lo nuevo de hoy</th></tr>
+      <tr><td>Leer un CSV con read_csv</td><td>Quitar repetidos con drop_duplicates</td></tr>
+      <tr><td>Filtrar filas con una condición</td><td>Convertir texto a fecha con to_datetime</td></tr>
+      <tr><td>Agrupar con groupby</td><td>Juntar con concat y unir con merge</td></tr>
+      <tr><td>Contar con size y nunique</td><td>Indicadores y comprobación con assert</td></tr>
+    </table>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 5 · ENTORNO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y repaso"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Antes de empezar, tu entorno</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Una carpeta, los CSV y un cuaderno</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px"><span class="v">taller-pandas/</span>
+├── <span class="v">datos/</span>              <span class="m"># los cuatro CSV de la biblioteca</span>
+└── taller.ipynb        <span class="m"># tu cuaderno en VS Code</span>
+
+<span class="m"># primera celda del cuaderno</span>
+<span class="h">import</span> pandas <span class="h">as</span> pd
+pd.read_csv(<span class="v">"datos/libros.csv"</span>).shape    <span class="m"># (40, 5)</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Si sale <b>(40, 5)</b>, todo está listo. Si no encuentra el archivo, la carpeta <b>datos</b> no está junto al cuaderno.</p>
+  </section>
+
+  <!-- 6 · EN VIVO: PORTADA -->
+  <section class="slide slide--naranja slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Lo nuevo, en vivo"></div>
+    <span class="etiqueta">Primera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px; color: var(--negro)">Cuatro herramientas nuevas</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto; color: var(--negro)">Con una tabla pequeña de ejemplo; el taller usará la biblioteca.</p>
+  </section>
+
+  <!-- 7 · REPETIDOS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Lo nuevo, en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Herramienta 1 · Repetidos</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Cuenta y quita las filas repetidas</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px">pedidos = pd.DataFrame({
+    <span class="v">"pedido_id"</span>: [1, 2, 2, 3],
+    <span class="v">"cliente"</span>: [<span class="v">"Ana"</span>, <span class="v">"Luis"</span>, <span class="v">"Luis"</span>, <span class="v">"Eva"</span>],
+})
+pedidos.duplicated(subset=<span class="v">"pedido_id"</span>).sum()      <span class="m"># 1</span>
+pedidos = pedidos.drop_duplicates(subset=<span class="v">"pedido_id"</span>)
+len(pedidos)                                         <span class="m"># 3</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Siempre <b>cuenta antes y después</b>. Y guarda el resultado en la variable: sin la asignación, la tabla no cambia.</p>
+  </section>
+
+  <!-- 8 · FECHAS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Lo nuevo, en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Herramienta 2 · Fechas</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Convierte el texto en fecha real</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px">entregas = pd.DataFrame({<span class="v">"fecha"</span>: [<span class="v">"30/04/2026"</span>, <span class="v">"05/04/2026"</span>]})
+entregas[<span class="v">"fecha"</span>] = pd.to_datetime(entregas[<span class="v">"fecha"</span>], format=<span class="v">"%d/%m/%Y"</span>)
+
+entregas[<span class="v">"fecha"</span>].dt.strftime(<span class="v">"%Y-%m"</span>)    <span class="m"># «2026-04»</span>
+entregas.dtypes                              <span class="m"># datetime64</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Di siempre el <b>formato</b>: sin él, pandas puede leer «05/04» como 4 de mayo. Con fechas reales ya puedes restar y agrupar por mes.</p>
+  </section>
+
+  <!-- 9 · CONCAT Y MERGE -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Lo nuevo, en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Herramientas 3 y 4 · Juntar y unir</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">concat apila; merge conecta</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="m"># apilar: mismas columnas, más filas</span>
+todo = pd.concat([enero, febrero], ignore_index=<span class="h">True</span>)
+
+<span class="m"># conectar: una columna en común, más columnas</span>
+con_cliente = pedidos.merge(clientes, on=<span class="v">"cliente_id"</span>)</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">concat es el UNION ALL de SQL y merge es el JOIN. Después de unir, <b>cuenta las filas</b>: si cambió el total, algo no cuadra.</p>
+  </section>
+
+  <!-- 10 · INDICADORES -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Lo nuevo, en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Indicadores</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Un indicador es una pregunta con un número</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px">entregas[<span class="v">"dias"</span>] = (entregas[<span class="v">"fin"</span>] - entregas[<span class="v">"inicio"</span>]).dt.days
+
+entregas[<span class="v">"dias"</span>].mean()          <span class="m"># promedio (ignora los vacíos)</span>
+entregas[<span class="v">"fin"</span>].isna().sum()     <span class="m"># cuántos siguen abiertos</span>
+(1 - sin_cerrar / total) * 100   <span class="m"># una tasa, en porcentaje</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Un vacío en la fecha de devolución no es un error: significa que el libro <b>aún no volvió</b>. Decide qué hacer con él antes de borrarlo.</p>
+  </section>
+
+  <!-- 11 · ASSERT -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Lo nuevo, en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Comprobación</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">assert: que el código se queje si algo no cuadra</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">assert</span> len(todo) == 3388, <span class="v">"faltan o sobran filas"</span>
+<span class="h">assert</span> todo[<span class="v">"prestamo_id"</span>].is_unique, <span class="v">"hay ids repetidos"</span>
+
+<span class="m"># si todo está bien, no imprime nada</span>
+<span class="m"># si algo falla: AssertionError: faltan o sobran filas</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Un indicador sin comprobación es una opinión. Con <b>assert</b> dejas escrita la cifra que esperas y el código la vigila por ti.</p>
+  </section>
+
+  <!-- 12 · PAUSA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 3" data-nombre="3 · Pausa"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Pausa</span>
+    <div class="reloj" style="font-size: 330px; margin-top: 30px" data-segundos="600">10:00</div>
+    <p class="sub" style="margin-top: auto">Aléjate de la pantalla. Al volver, empieza el taller.</p>
+  </section>
+
+  <!-- 13 · TALLER: PORTADA -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller"></div>
+    <span class="etiqueta">Segunda parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px">Catorce ejercicios y un desafío</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">Los enunciados están en taller_pandas_basico.md, en el chat.</p>
+  </section>
+
+  <!-- 14 · MAPA -->
+  <section class="slide slide--ruta" style="padding-bottom: 92px">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">taller_pandas_basico.md</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cinco niveles, de menos a más</h2>
+    <div class="mosaico" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="tile" style="--c: #ff7c1a" data-paso="1"><h3 style="font-size: 44px">1 · Mirar</h3><p>Leer las tablas y contar filas (1 a 3)</p></div>
+      <div class="tile" style="--c: #cb318e; --t: #fff" data-paso="2"><h3 style="font-size: 44px">2 · Filtrar</h3><p>Dune, libros antiguos y socios activos (4 y 5)</p></div>
+      <div class="tile" style="--c: #7fc200" data-paso="3"><h3 style="font-size: 44px">3 · Calidad</h3><p>Repetidos y fechas de abril; unir los meses (6 a 8)</p></div>
+      <div class="tile" style="--c: #11c9ee" data-paso="4"><h3 style="font-size: 44px">4 · Agrupar</h3><p>Por mes, por categoría y los más pedidos (9 a 11)</p></div>
+      <div class="tile" style="--c: #0a3bd1; --t: #fff" data-paso="5"><h3 style="font-size: 44px">5 · Indicadores</h3><p>Medir, comprobar y guardar el modelo (12 a 14)</p></div>
+      <div class="tile" style="--c: #16181d; --t: #fff" data-paso="6"><h3 style="font-size: 44px">Desafío</h3><p>Un informe por barrio (15)</p></div>
+    </div>
+  </section>
+
+  <!-- 15 · CÓMO TRABAJAR -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Reglas del taller</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cómo sacarle provecho a la hora y veinte</h2>
+    <ul class="checks" style="font-size: 36px; gap: 18px; margin-top: 26px">
+      <li data-paso="1"><span>Una celda por ejercicio, con su número<small>Así encuentras tu trabajo y yo puedo ayudarte rápido</small></span></li>
+      <li data-paso="2"><span>Compara con la cifra de control<small>Si no coincide, revisa si quitaste repetidos y convertiste fechas</small></span></li>
+      <li data-paso="3"><span>Usa print y head para mirar tu tabla<small>tabla.head() y tabla.shape te ahorran minutos</small></span></li>
+      <li data-paso="4"><span>Pregunta a tu compañero antes que a mí<small>Y explícale tu solución: así se afianza</small></span></li>
+    </ul>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 16 · CIFRAS DE CONTROL -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Para saber si vas bien</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Algunas cifras de control</h2>
+    <table class="tabla" style="font-size: 30px; margin-top: 14px">
+      <tr><th>Ejercicio</th><th>Debe salir</th></tr>
+      <tr><td>3</td><td>87 socios activos</td></tr>
+      <tr><td>4</td><td>321 préstamos de «Dune», de 58 personas</td></tr>
+      <tr><td>6 y 7</td><td>40 repetidos; quedan 860 préstamos de abril</td></tr>
+      <tr><td>8</td><td>3388 filas al unir los cuatro meses</td></tr>
+      <tr><td>9</td><td>Enero 879, febrero 795, marzo 854, abril 860</td></tr>
+      <tr><td>12</td><td>16,3 días; 579 sin devolver; 82,9 % devuelto</td></tr>
+    </table>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 17 · TU TURNO: TALLER -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller"></div>
+    <span class="etiqueta">Ahora tú · 80 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Resuelve los ejercicios 1 a 14</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Ve en orden: <b>cada ejercicio usa el anterior</b>.</span></li>
+          <li><span>Compara con la <b>cifra de control</b>.</span></li>
+          <li><span>Al final, <b>guarda el modelo</b> en datos/modelo (ejercicio 14).</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">Los tres CSV de modelo los usaremos para el tablero de la próxima sesión.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="4800">80:00</div>
+    </div>
+  </section>
+
+  <!-- 18 · ERRORES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Taller"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Si el código no corre</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Los errores más comunes</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 560px 1fr"><i>FileNotFoundError</i><span>La carpeta datos no está junto al cuaderno</span></div>
+      <div data-paso="2" style="grid-template-columns: 560px 1fr"><i>KeyError: 'fecha'</i><span>Una columna mal escrita. Mira tabla.columns</span></div>
+      <div data-paso="3" style="grid-template-columns: 560px 1fr"><i>ValueError al convertir fechas</i><span>El formato no coincide con el texto de la fecha</span></div>
+      <div data-paso="4" style="grid-template-columns: 560px 1fr"><i>La tabla no cambió</i><span>Olvidaste asignar: abril = abril.drop_duplicates(…)</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 19 · DESAFÍO O PROYECTO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Desafío o proyecto"></div>
+    <span class="etiqueta">Según dónde vayas · 20 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 56px">Elige tu siguiente paso</h2>
+        <ol class="lista lista--num" style="font-size: 32px; gap: 16px; margin-top: 22px">
+          <li><span>Si te faltan ejercicios: <b>termínalos</b>.</span></li>
+          <li><span>Si terminaste: el <b>desafío del barrio</b> (15).</span></li>
+          <li><span>Si ya tienes la fuente de tu proyecto: léela y calcula <b>un indicador</b>.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 28px; margin-top: 20px">Para tu fuente, usa las cinco preguntas: forma, tipos, vacíos, repetidos y qué es una fila.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="1200">20:00</div>
+    </div>
+  </section>
+
+  <!-- 20 · CIERRE -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <span class="etiqueta">Hoy mediste y comprobaste</span>
+    <p class="enorme" data-paso="1" style="font-size: 110px; margin-top: 30px">Datos limpios.</p>
+    <p class="enorme" data-paso="2" style="font-size: 110px">Indicadores calculados.</p>
+    <p class="enorme" data-paso="3" style="font-size: 110px">Cifras comprobadas.</p>
+    <p class="sub" data-paso="4" style="margin-top: auto; font-size: 40px">Guarda tu cuaderno y los tres CSV de datos/modelo: los necesitas el próximo día.</p>
+  </section>
+
+  <!-- 21 · LO QUE SIGUE -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue</span>
+    <h2 class="titulo" style="font-size: 92px">Para llevarte</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Próxima sesión</h3><p>Tu primer tablero en Power BI con el modelo que guardaste.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>En tu proyecto</h3><p>Calcula un indicador de tu fuente y comprueba la cifra con una segunda forma de contarla.</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Instala Power BI</h3><p>Power BI Desktop solo funciona en Windows; en Mac, trabajaremos con Looker Studio.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 22 · GRACIAS -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 250px">Sesión 8 · Nivel básico</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 150px; line-height: 1">Gracias</h1>
+      <p class="docente">Preguntas y comentarios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+</div>
+<div class="progreso"></div>
+<script src="motor.js"></script>
+</body>
+</html>

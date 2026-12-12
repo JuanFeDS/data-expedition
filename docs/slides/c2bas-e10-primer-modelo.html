@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 10 · Un vistazo al machine learning · EstudIA</title>
+<link rel="stylesheet" href="estudia.css">
+</head>
+<body>
+<div class="escenario">
+  <!-- 1 · PORTADA -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 130px">Nivel básico · Sesión 10</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 110px; line-height: 1.02">Tu primer modelo, y sus límites</h1>
+      <p class="docente" style="font-size: 44px">Un vistazo al machine learning: qué puede predecir y cuándo no hay nada que aprender</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+  <!-- 2 · HOJA DE RUTA -->
+  <section class="slide slide--azul slide--ruta">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Hoy, en tres horas</span>
+    <h2 class="titulo" style="font-size: 80px">Lo que haremos hoy</h2>
+    <div class="bt">
+      <div class="seg" style="--m: 20" data-paso="1"><i style="--c: #11c9ee">20</i><span>Inicio y entorno</span></div>
+      <div class="seg" style="--m: 50" data-paso="2"><i style="--c: #ff7c1a">50</i><span>Un modelo en vivo</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="3"><i style="--c: #9aa0b0">10</i><span>Pausa</span></div>
+      <div class="seg" style="--m: 55" data-paso="4"><i style="--c: #cb318e; color: #fff">55</i><span>Tu primer modelo</span></div>
+      <div class="seg" style="--m: 30" data-paso="5"><i style="--c: #7fc200">30</i><span>Cuando no aprende</span></div>
+      <div class="seg seg--chica" style="--m: 15" data-paso="6"><i style="--c: #0a3bd1; color: #fff">15</i><span>Cierre</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · QUÉ ES UN MODELO -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">La idea completa, en tres pasos</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Un modelo aprende de ejemplos</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Ejemplos</b><span>Filas donde ya conoces la respuesta.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>Aprender</b><span>El modelo busca qué columnas se parecen a la respuesta: fit.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Predecir</b><span>Con filas nuevas, adivina la respuesta: predict.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">No es magia ni una inteligencia que entiende: es un patrón estadístico. Si no hay patrón en los datos, no hay nada que aprender.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 4 · DOS TIPOS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Dos clases de pregunta</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Clasificar o estimar un número</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 520px 1fr"><i>Clasificación</i><span>La respuesta es una categoría: ¿qué tipo de vino es? ¿el préstamo será largo o corto?</span></div>
+      <div data-paso="2" style="grid-template-columns: 520px 1fr"><i>Regresión</i><span>La respuesta es un número: ¿cuántos préstamos habrá el próximo mes?</span></div>
+      <div data-paso="3" style="grid-template-columns: 520px 1fr"><i>Hoy</i><span>Clasificación, que es la más fácil de entender y de evaluar</span></div>
+      <div data-paso="4" style="grid-template-columns: 520px 1fr"><i>La pregunta clave</i><span>¿Mejor que adivinar? Siempre se compara contra una línea base</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 5 · ENTORNO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Una sola vez</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Instala scikit-learn</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px"><span class="m"># con tu entorno activo</span>
+<span class="h">pip</span> install scikit-learn pandas
+
+<span class="m"># comprueba, en una celda del cuaderno</span>
+<span class="h">import</span> sklearn
+sklearn.__version__</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Si no hay error, listo. Los datos de hoy vienen dentro de la librería: no necesitas descargar nada.</p>
+  </section>
+
+  <!-- 6 · EN VIVO: PORTADA -->
+  <section class="slide slide--naranja slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Un modelo en vivo"></div>
+    <span class="etiqueta">Primera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px; color: var(--negro)">Un modelo en veinte líneas</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto; color: var(--negro)">Reconocer el tipo de un vino por su química.</p>
+  </section>
+
+  <!-- 7 · LOS DATOS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Un modelo en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 1 · Los ejemplos</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">178 vinos, 13 medidas, 3 tipos</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="h">from</span> sklearn.datasets <span class="h">import</span> load_wine
+
+vinos = load_wine(as_frame=<span class="h">True</span>)
+X = vinos.data        <span class="m"># las medidas de cada vino</span>
+y = vinos.target      <span class="m"># el tipo: 0, 1 o 2</span>
+
+X.shape               <span class="m"># (178, 13)</span>
+y.value_counts()      <span class="m"># 71, 59 y 48 vinos</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Por convención, <b>X</b> son las columnas con las que se predice y <b>y</b> es la respuesta que ya conocemos.</p>
+  </section>
+
+  <!-- 8 · SEPARAR -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Un modelo en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 2 · La regla de oro</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Examina al modelo con vinos que no vio</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">from</span> sklearn.model_selection <span class="h">import</span> train_test_split
+
+X_entrenamiento, X_prueba, y_entrenamiento, y_prueba = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y
+)
+len(X_entrenamiento), len(X_prueba)     <span class="m"># (133, 45)</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Si lo examinas con los mismos vinos con que aprendió, es como darle el examen con las respuestas. <b>random_state</b> fija el sorteo para que todos obtengan lo mismo.</p>
+  </section>
+
+  <!-- 9 · LÍNEA BASE -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Un modelo en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 3 · Antes de modelar, la línea base</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">¿Cuánto acierta quien adivina?</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">from</span> sklearn.dummy <span class="h">import</span> DummyClassifier
+
+base = DummyClassifier(strategy=<span class="v">"most_frequent"</span>)
+base.fit(X_entrenamiento, y_entrenamiento)
+base.score(X_prueba, y_prueba)          <span class="m"># 0.40</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Este «modelo» siempre responde el tipo más frecuente y acierta el <b>40 %</b>. Cualquier modelo serio debe superarlo.</p>
+  </section>
+
+  <!-- 10 · EL MODELO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Un modelo en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 4 · Entrenar y evaluar</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Un árbol de decisión de tres niveles</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">from</span> sklearn.tree <span class="h">import</span> DecisionTreeClassifier
+
+modelo = DecisionTreeClassifier(max_depth=3, random_state=42)
+modelo.fit(X_entrenamiento, y_entrenamiento)     <span class="m"># aprende</span>
+modelo.score(X_prueba, y_prueba)                 <span class="m"># 0.956</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">De 45 vinos que nunca vio, acierta <b>43</b>: 95,6 % frente al 40 % de adivinar. Aquí sí había un patrón.</p>
+  </section>
+
+  <!-- 11 · QUÉ MIRÓ -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Un modelo en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 5 · Entender qué aprendió</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Qué columnas pesaron más</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">import</span> pandas <span class="h">as</span> pd
+
+importancia = pd.Series(modelo.feature_importances_, index=X.columns)
+importancia.sort_values(ascending=<span class="h">False</span>).round(2).head(3)
+<span class="m"># flavanoids         0.42</span>
+<span class="m"># color_intensity    0.41</span>
+<span class="m"># proline            0.10</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Con solo tres columnas, el modelo decide. Que una columna pese mucho <b>no significa que cause</b> el tipo de vino: solo que se asocia.</p>
+  </section>
+
+  <!-- 12 · PAUSA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 3" data-nombre="3 · Pausa"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Pausa</span>
+    <div class="reloj" style="font-size: 330px; margin-top: 30px" data-segundos="600">10:00</div>
+    <p class="sub" style="margin-top: auto">Aléjate de la pantalla. Al volver, entrenas tu propio modelo.</p>
+  </section>
+
+  <!-- 13 · TU PRIMER MODELO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Tu primer modelo"></div>
+    <span class="etiqueta">Ahora tú · 55 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 56px">Entrena, compara y cambia</h2>
+        <ol class="lista lista--num" style="font-size: 31px; gap: 14px; margin-top: 22px">
+          <li><span>Repite el recorrido: <b>datos, separar, línea base, árbol</b>.</span></li>
+          <li><span>Cambia <b>max_depth</b> a 1, 2, 3 y 5. ¿Qué pasa con la nota?</span></li>
+          <li><span>Mide también la nota con los <b>vinos de entrenamiento</b>.</span></li>
+          <li><span>Prueba una <b>regresión logística</b> y compárala.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 28px; margin-top: 20px">Anota en tu cuaderno qué viste, con una frase por prueba.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="3300">55:00</div>
+    </div>
+  </section>
+
+  <!-- 14 · PISTAS Y CIFRAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Tu primer modelo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Para saber si vas bien</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Qué debes obtener</h2>
+    <table class="tabla" style="font-size: 30px; margin-top: 14px">
+      <tr><th>Prueba</th><th>Nota en vinos nuevos</th></tr>
+      <tr><td>Línea base</td><td>0,40</td></tr>
+      <tr><td>Árbol, max_depth = 1</td><td>0,60</td></tr>
+      <tr><td>Árbol, max_depth = 2</td><td>0,87</td></tr>
+      <tr><td>Árbol, max_depth = 3</td><td>0,96</td></tr>
+      <tr><td>Regresión logística con StandardScaler</td><td>1,00</td></tr>
+    </table>
+    <p class="nota" style="margin-top: 26px">Para la logística: <b>make_pipeline(StandardScaler(), LogisticRegression())</b>. Con max_depth = 3, la nota en entrenamiento es 0,99: casi perfecta.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 15 · DESCUBRIMIENTO: PORTADA -->
+  <section class="slide slide--magenta slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cuando no aprende"></div>
+    <span class="etiqueta">Tercera parte</span>
+    <p class="mensaje" style="font-size: 110px; margin-top: 30px">¿Y si no hay nada que aprender?</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">Volvemos a la biblioteca de Lucía.</p>
+  </section>
+
+  <!-- 16 · LA PREGUNTA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cuando no aprende"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Una pregunta razonable</span>
+    <h2 class="titulo titulo--sm" style="font-size: 54px">¿Un préstamo será largo (más de 21 días)?</h2>
+    <div class="consola" style="margin-top: 18px; font-size: 22px">prestamos = pd.read_csv(<span class="v">"datos/modelo/fact_prestamos.csv"</span>, parse_dates=[<span class="v">"fecha_prestamo"</span>])
+libros = pd.read_csv(<span class="v">"datos/modelo/dim_libro.csv"</span>)
+socios = pd.read_csv(<span class="v">"datos/modelo/dim_socio.csv"</span>)
+
+datos = (prestamos.dropna(subset=[<span class="v">"dias_prestamo"</span>])
+         .merge(libros, on=<span class="v">"libro_id"</span>).merge(socios, on=<span class="v">"socio_id"</span>))
+datos[<span class="v">"largo"</span>] = (datos[<span class="v">"dias_prestamo"</span>] &gt; 21).astype(int)
+
+X = pd.get_dummies(datos[[<span class="v">"categoria"</span>, <span class="v">"barrio"</span>]]).assign(mes=datos[<span class="v">"fecha_prestamo"</span>].dt.month)
+y = datos[<span class="v">"largo"</span>]
+y.mean()      <span class="m"># 0.318: el 31,8 % de los préstamos devueltos fue largo</span></div>
+    <p class="nota" style="margin-top: 18px; color: #e6e7ea">Mismo recorrido: categoría, barrio y mes como pistas. Separa en entrenamiento y prueba como antes, con <b>test_size=0.25</b> y <b>random_state=42</b>.</p>
+  </section>
+
+  <!-- 17 · EL RESULTADO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cuando no aprende"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">El resultado</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">El modelo no mejora a quien adivina</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">from</span> sklearn.linear_model <span class="h">import</span> LogisticRegression
+
+modelo = LogisticRegression(max_iter=1000).fit(X_entrenamiento, y_entrenamiento)
+base = DummyClassifier(strategy=<span class="v">"most_frequent"</span>).fit(X_entrenamiento, y_entrenamiento)
+
+modelo.score(X_prueba, y_prueba)       <span class="m"># 0.701</span>
+base.score(X_prueba, y_prueba)         <span class="m"># 0.701</span>
+modelo.predict(X_prueba).sum()         <span class="m"># 0: nunca predice «largo»</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">70,1 % suena bien, pero es lo mismo que decir siempre «corto». El modelo <b>no encontró ningún patrón</b>.</p>
+  </section>
+
+  <!-- 18 · POR QUÉ -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cuando no aprende"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Por qué pasa</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Una nota alta no siempre significa que aprendió</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 520px 1fr"><i>Sin señal</i><span>El promedio es de unos 16 días en cada categoría y en cada barrio: las pistas no distinguen nada</span></div>
+      <div data-paso="2" style="grid-template-columns: 520px 1fr"><i>Clases desiguales</i><span>Con el 68 % de préstamos «cortos», decir siempre «corto» ya da 70 %</span></div>
+      <div data-paso="3" style="grid-template-columns: 520px 1fr"><i>La lección</i><span>Una nota solo vale frente a la línea base. Sin ella, 70 % parece un éxito</span></div>
+      <div data-paso="4" style="grid-template-columns: 520px 1fr"><i>Lo que sí aporta</i><span>Saber que no hay patrón también es un resultado: evita decidir con un modelo que no sabe nada</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 19 · LÍMITES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cuando no aprende"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Antes de confiar en un modelo</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cinco preguntas para hacerle a cualquier modelo</h2>
+    <ul class="checks" style="font-size: 34px; gap: 16px; margin-top: 24px">
+      <li data-paso="1"><span>¿Con qué lo comparo?<small>Siempre contra una línea base, nunca contra cero</small></span></li>
+      <li data-paso="2"><span>¿Lo examiné con datos que no vio?<small>Si no, la nota está inflada</small></span></li>
+      <li data-paso="3"><span>¿Hay suficientes ejemplos?<small>Con pocas filas, la nota cambia mucho con el sorteo</small></span></li>
+      <li data-paso="4"><span>¿Asociación o causa?<small>Que una columna pese no explica por qué ocurre</small></span></li>
+      <li data-paso="5"><span>¿Qué decisión cambia?<small>Si ninguna, quizá no vale la pena modelar</small></span></li>
+    </ul>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 20 · TU TURNO: PROYECTO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cuando no aprende"></div>
+    <span class="etiqueta">Ahora tú · 20 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 56px">Reproduce la biblioteca y piensa en tu proyecto</h2>
+        <ol class="lista lista--num" style="font-size: 32px; gap: 16px; margin-top: 22px">
+          <li><span>Reproduce el modelo de <b>préstamos largos</b> y comprueba el 70,1 %.</span></li>
+          <li><span>Compáralo con la <b>línea base</b>.</span></li>
+          <li><span>Escribe: ¿hay en tu proyecto una pregunta que un modelo ayudaría a responder?</span></li>
+        </ol>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="1200">20:00</div>
+    </div>
+  </section>
+
+  <!-- 21 · CIERRE -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <span class="etiqueta">Hoy conociste el machine learning por dentro</span>
+    <p class="enorme" data-paso="1" style="font-size: 110px; margin-top: 30px">Aprende de ejemplos.</p>
+    <p class="enorme" data-paso="2" style="font-size: 110px">Se examina con datos nuevos.</p>
+    <p class="enorme" data-paso="3" style="font-size: 110px">Se compara con adivinar.</p>
+    <p class="sub" data-paso="4" style="margin-top: auto; font-size: 40px">Un buen analista sabe cuándo un modelo no sirve.</p>
+  </section>
+
+  <!-- 22 · LO QUE SIGUE -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 6" data-nombre="6 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue</span>
+    <h2 class="titulo" style="font-size: 92px">Para llevarte</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Próxima sesión</h3><p>Documentación y portafolio: cómo contar tu proyecto para que otros lo entiendan.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>En tu proyecto</h3><p>Anota qué indicadores y qué límites tiene lo que vas a presentar.</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Guarda tu cuaderno</h3><p>El modelo del vino y el de la biblioteca: dos resultados para contar.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 23 · GRACIAS -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 250px">Sesión 10 · Nivel básico</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 150px; line-height: 1">Gracias</h1>
+      <p class="docente">Preguntas y comentarios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+</div>
+<div class="progreso"></div>
+<script src="motor.js"></script>
+</body>
+</html>

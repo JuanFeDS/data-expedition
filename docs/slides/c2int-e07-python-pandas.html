@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesión 7 · Python y pandas · EstudIA</title>
+<link rel="stylesheet" href="estudia.css">
+</head>
+<body>
+<div class="escenario">
+  <!-- 1 · PORTADA -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 130px">Nivel intermedio · Sesión 7</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 120px; line-height: 1.02">Python y pandas, con las manos</h1>
+      <p class="docente" style="font-size: 44px">Funciones, limpieza y cinco retos con los datos de la biblioteca</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+  <!-- 2 · HOJA DE RUTA -->
+  <section class="slide slide--azul slide--ruta">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Hoy, en tres horas</span>
+    <h2 class="titulo" style="font-size: 80px">Lo que haremos hoy</h2>
+    <div class="bt">
+      <div class="seg" style="--m: 25" data-paso="1"><i style="--c: #11c9ee">25</i><span>Inicio y entorno</span></div>
+      <div class="seg" style="--m: 55" data-paso="2"><i style="--c: #ff7c1a">55</i><span>Python y pandas en vivo</span></div>
+      <div class="seg seg--chica" style="--m: 10" data-paso="3"><i style="--c: #9aa0b0">10</i><span>Pausa</span></div>
+      <div class="seg" style="--m: 70" data-paso="4"><i style="--c: #cb318e; color: #fff">70</i><span>Cinco retos</span></div>
+      <div class="seg seg--chica" style="--m: 20" data-paso="5"><i style="--c: #7fc200">20</i><span>Cierre</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · POR QUÉ HOY -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Ya preguntaste con SQL. Hoy construyes con código.</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Tres ideas para el día</h2>
+    <div class="rail" style="--n: 3">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><b>Funciones</b><span>Código con nombre que puedes reutilizar y probar.</span></div>
+      <div data-paso="2" style="--c: #e0509e"><i>2</i><b>pandas</b><span>Limpiar, unir y agrupar tablas desde código.</span></div>
+      <div data-paso="3" style="--c: #7fc200"><i>3</i><b>Código que avisa</b><span>Que se detenga con un error claro si los datos están mal.</span></div>
+    </div>
+    <p class="nota" style="margin-top: 30px">Hoy no hay SQL ni nube: son tus CSV, tu computador y Python. Es la base de un flujo que corre solo.</p>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 4 · SQL → PANDAS -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Ya lo sabes, con otro nombre</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Lo que hiciste en SQL, en pandas</h2>
+    <table class="tabla" style="font-size: 28px; margin-top: 10px">
+      <tr><th>En SQL</th><th>En pandas</th></tr>
+      <tr><td>UNION ALL</td><td>pd.concat([una, otra], ignore_index=True)</td></tr>
+      <tr><td>ROW_NUMBER para quitar repetidos</td><td>tabla.drop_duplicates(subset="id")</td></tr>
+      <tr><td>PARSE_DATE</td><td>pd.to_datetime(col, format="%d/%m/%Y")</td></tr>
+      <tr><td>GROUP BY + COUNT</td><td>tabla.groupby("col").size()</td></tr>
+      <tr><td>JOIN … USING</td><td>tabla.merge(otra, on="col")</td></tr>
+      <tr><td>LAG sobre una ventana</td><td>tabla.groupby("socio")["fecha"].diff()</td></tr>
+      <tr><td>Promedio móvil y acumulado</td><td>serie.rolling(7).mean() · serie.cumsum()</td></tr>
+    </table>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 5 · ENTORNO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Una sola vez</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Prepara tu entorno</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 28px"><span class="m"># en la carpeta de hoy</span>
+<span class="h">python</span> -m venv .venv
+.venv\Scripts\activate
+<span class="h">pip</span> install pandas
+
+<span class="m"># comprueba</span>
+<span class="h">python</span> -c "import pandas; print(pandas.__version__)"</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">En Mac, la activación es <b>source .venv/bin/activate</b>. Con el entorno activo verás <b>(.venv)</b> al inicio de la línea.</p>
+  </section>
+
+  <!-- 6 · ESTRUCTURA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Cómo debe quedar tu carpeta</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Los retos y los datos, juntos</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 30px"><span class="v">clase-07/</span>
+├── retos_pandas.py          <span class="m"># lo que vas a completar</span>
+├── retos_pandas.md          <span class="m"># enunciados y pistas</span>
+├── <span class="v">datos/</span>
+│   ├── libros.csv
+│   ├── socios.csv
+│   ├── prestamos.csv
+│   └── prestamos_abril.csv
+└── .venv/</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Los archivos están en el chat. Si <b>datos/</b> no queda junto a retos_pandas.py, el código no encuentra los CSV.</p>
+  </section>
+
+  <!-- 7 · TU TURNO: ENTORNO -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 1" data-nombre="1 · Inicio y entorno"></div>
+    <span class="etiqueta">Ahora tú · 15 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Deja todo listo</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Crea la carpeta y el <b>entorno</b> con pandas.</span></li>
+          <li><span>Copia <b>retos_pandas.py</b> y la carpeta <b>datos</b>.</span></li>
+          <li><span>Ejecuta <b>python retos_pandas.py</b>.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">Todo debe salir en <b>FALLA</b>: es lo esperado. Si sale un error de Python, avísame.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="900">15:00</div>
+    </div>
+  </section>
+
+  <!-- 8 · EN VIVO: PORTADA -->
+  <section class="slide slide--naranja slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Python y pandas en vivo"></div>
+    <span class="etiqueta">Primera parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px; color: var(--negro)">Código que se reutiliza</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto; color: var(--negro)">Lo hago yo con la tabla de socios; los retos serán con préstamos.</p>
+  </section>
+
+  <!-- 9 · FUNCIÓN -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Python y pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 1 · De pasos sueltos a una función</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Una función hace un trabajo y lo devuelve</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="h">import</span> pandas <span class="h">as</span> pd
+
+<span class="h">def</span> cargar_socios():
+    <span class="v">"""Lee los socios y convierte la fecha de alta a fecha real."""</span>
+    socios = pd.read_csv(<span class="v">"datos/socios.csv"</span>)
+    socios[<span class="v">"fecha_alta"</span>] = pd.to_datetime(socios[<span class="v">"fecha_alta"</span>])
+    <span class="h">return</span> socios
+
+socios = cargar_socios()
+socios.dtypes</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Sin <b>return</b>, la función devuelve <b>None</b>. Es el error número uno de hoy.</p>
+  </section>
+
+  <!-- 10 · CICLO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Python y pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 2 · Ciclos y condicionales sobre una tabla</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Recorre los grupos con for</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="h">for</span> barrio, grupo <span class="h">in</span> socios.groupby(<span class="v">"barrio"</span>):
+    porcentaje = grupo[<span class="v">"activo"</span>].mean() * 100
+    <span class="h">if</span> porcentaje &lt; 60:
+        <span class="h">print</span>(f<span class="v">"{barrio}: solo {porcentaje:.0f}% activos"</span>)
+    <span class="h">else</span>:
+        <span class="h">print</span>(f<span class="v">"{barrio}: {porcentaje:.0f}% activos"</span>)</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">El mismo recorrido que en SQL, pero ahora decides qué hacer con <b>cada grupo</b>. Debe marcar a San Martín con 52 %.</p>
+  </section>
+
+  <!-- 11 · AGG -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Python y pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 3 · Varias medidas a la vez</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">groupby con agg: el informe por barrio</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px">por_barrio = socios.groupby(<span class="v">"barrio"</span>).agg(
+    socios=(<span class="v">"socio_id"</span>, <span class="v">"size"</span>),
+    activos=(<span class="v">"activo"</span>, <span class="v">"sum"</span>),
+)
+por_barrio[<span class="v">"porcentaje_activos"</span>] = (
+    por_barrio[<span class="v">"activos"</span>] / por_barrio[<span class="v">"socios"</span>] * 100
+).round(1)
+por_barrio.sort_values(<span class="v">"porcentaje_activos"</span>)</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Cada argumento nuevo es <b>nombre=(columna, operación)</b>. Es el SELECT con varios COUNT y SUM de SQL.</p>
+  </section>
+
+  <!-- 12 · VENTANAS -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Python y pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 4 · Lo que en SQL eran ventanas</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Promedio móvil y acumulado</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="m"># préstamos por día (la tabla ya limpia)</span>
+por_dia = prestamos.groupby(<span class="v">"fecha_prestamo"</span>).size()
+
+por_dia.rolling(7).mean()    <span class="m"># promedio de los últimos 7 días</span>
+por_dia.cumsum()             <span class="m"># acumulado</span>
+por_dia.diff()               <span class="m"># cambio frente al día anterior</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Las primeras 6 filas de <b>rolling(7)</b> salen vacías: aún no hay 7 días. Es el mismo orden que en SQL: primero agrupas, luego miras alrededor.</p>
+  </section>
+
+  <!-- 13 · UN CÓDIGO QUE AVISA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 2" data-nombre="2 · Python y pandas en vivo"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Paso 5 · Que el código se detenga a tiempo</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Mejor un error claro que un número falso</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 27px"><span class="h">def</span> validar_socios(socios):
+    <span class="v">"""Lanza ValueError si hay socio_id repetidos."""</span>
+    <span class="h">if</span> <span class="h">not</span> socios[<span class="v">"socio_id"</span>].is_unique:
+        <span class="h">raise</span> ValueError(<span class="v">"Hay socio_id repetidos"</span>)
+    <span class="h">return</span> <span class="h">True</span>
+
+validar_socios(socios)       <span class="m"># True</span></div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">En un flujo automático, esta función corta la carga <b>antes</b> de que datos dañados lleguen a BigQuery. El reto 5 es una igual con préstamos.</p>
+  </section>
+
+  <!-- 14 · PAUSA -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 3" data-nombre="3 · Pausa"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Pausa</span>
+    <div class="reloj" style="font-size: 330px; margin-top: 30px" data-segundos="600">10:00</div>
+    <p class="sub" style="margin-top: auto">Aléjate de la pantalla. Al volver, empiezan los retos.</p>
+  </section>
+
+  <!-- 15 · RETOS: PORTADA -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Cinco retos"></div>
+    <span class="etiqueta">Segunda parte</span>
+    <p class="mensaje" style="font-size: 120px; margin-top: 30px">Cinco retos y un desafío</p>
+    <p class="sub" style="font-size: 46px; margin-top: auto">Cada uno es una función. El archivo te dice cuándo está bien.</p>
+  </section>
+
+  <!-- 16 · MAPA DE RETOS -->
+  <section class="slide slide--ruta" style="padding-bottom: 92px">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Cinco retos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">retos_pandas.py</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Qué practica cada reto</h2>
+    <div class="mosaico" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="tile" style="--c: #ff7c1a" data-paso="1"><h3 style="font-size: 44px">1 · Funciones</h3><p>Cargar y limpiar los préstamos de enero a abril</p></div>
+      <div class="tile" style="--c: #cb318e; --t: #fff" data-paso="2"><h3 style="font-size: 44px">2 · Ciclos</h3><p>Un resumen de varias tablas con for</p></div>
+      <div class="tile" style="--c: #7fc200" data-paso="3"><h3 style="font-size: 44px">3 · Condicionales</h3><p>Libros muy pedidos, normales y poco pedidos</p></div>
+      <div class="tile" style="--c: #11c9ee" data-paso="4"><h3 style="font-size: 44px">4 · Agrupar</h3><p>Préstamos por mes y categoría más pedida</p></div>
+      <div class="tile" style="--c: #0a3bd1; --t: #fff" data-paso="5"><h3 style="font-size: 44px">5 · Calidad</h3><p>Una función que avisa si hay repetidos</p></div>
+      <div class="tile" style="--c: #16181d; --t: #fff" data-paso="6"><h3 style="font-size: 44px">Desafío</h3><p>La pausa más larga entre dos préstamos</p></div>
+    </div>
+  </section>
+
+  <!-- 17 · CÓMO SE VE UN RETO -->
+  <section class="slide slide--azul slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Cinco retos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="">
+    <span class="etiqueta">Así se ve un reto</span>
+    <h2 class="titulo titulo--sm" style="font-size: 58px">Completa donde dice TODO</h2>
+    <div class="consola" style="margin-top: 20px; font-size: 26px"><span class="h">def</span> clasificar_libro(cantidad_prestamos):
+    <span class="m"># TODO: escribe aquí tu solución</span>
+    <span class="h">return</span> <span class="v">None</span>
+
+<span class="m"># al ejecutar python retos_pandas.py:</span>
+FALLA   Reto 3 · clasificar_libro: 321 debe ser «muy pedido»
+OK      Reto 1 · cargar_prestamos</div>
+    <p class="nota" style="margin-top: 22px; color: #e6e7ea">Ejecuta el archivo cada vez que termines un reto. El mensaje de <b>FALLA</b> dice qué esperaba.</p>
+  </section>
+
+  <!-- 18 · CÓMO TRABAJAR -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Cinco retos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Reglas del taller</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Cómo sacarle provecho a la hora y diez</h2>
+    <ul class="checks" style="font-size: 36px; gap: 18px; margin-top: 26px">
+      <li data-paso="1"><span>Ve en orden, ejecutando después de cada reto<small>Los retos 3 y 4 usan la función del reto 1</small></span></li>
+      <li data-paso="2"><span>Lee el mensaje de FALLA completo<small>Casi siempre dice qué valor esperaba y cuál recibió</small></span></li>
+      <li data-paso="3"><span>Usa print para mirar tu resultado<small>print(tabla.head()) o print(tabla.shape) te ahorran minutos</small></span></li>
+      <li data-paso="4"><span>Pregunta a tu compañero antes que a mí<small>Y al revés: explicar tu solución también es aprender</small></span></li>
+    </ul>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 19 · TU TURNO: RETOS -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Cinco retos"></div>
+    <span class="etiqueta">Ahora tú · 70 minutos</span>
+    <div class="dividido" style="grid-template-columns: 1.7fr 1fr; align-items: center">
+      <div>
+        <h2 class="titulo titulo--sm" style="font-size: 58px">Resuelve los cinco retos</h2>
+        <ol class="lista lista--num" style="font-size: 34px; gap: 18px; margin-top: 24px">
+          <li><span>Abre <b>retos_pandas.py</b> y <b>retos_pandas.md</b>.</span></li>
+          <li><span>Completa cada función y <b>ejecuta</b>.</span></li>
+          <li><span>Terminaste cuando los cinco dicen <b>OK</b>.</span></li>
+        </ol>
+        <p class="sub" style="font-size: 30px; margin-top: 22px">El desafío es para quien termine antes. A la mitad, paro 3 minutos para dudas comunes.</p>
+      </div>
+      <div class="reloj" style="text-align: center" data-segundos="4200">70:00</div>
+    </div>
+  </section>
+
+  <!-- 20 · ERRORES -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 4" data-nombre="4 · Cinco retos"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Si el código no corre</span>
+    <h2 class="titulo titulo--sm" style="font-size: 62px">Los errores más comunes</h2>
+    <div class="evid" style="margin-top: 18px">
+      <div data-paso="1" style="grid-template-columns: 560px 1fr"><i>FileNotFoundError</i><span>La carpeta datos no está junto al archivo, o ejecutas desde otra carpeta</span></div>
+      <div data-paso="2" style="grid-template-columns: 560px 1fr"><i>'NoneType' object has no…</i><span>Tu función no tiene <b>return</b>: devuelve None</span></div>
+      <div data-paso="3" style="grid-template-columns: 560px 1fr"><i>KeyError: 'fecha'</i><span>Una columna mal escrita. Mira tabla.columns</span></div>
+      <div data-paso="4" style="grid-template-columns: 560px 1fr"><i>Salen más o menos filas</i><span>Revisa si quitaste repetidos antes de juntar y si reiniciaste el índice</span></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 21 · CIERRE -->
+  <section class="slide slide--verde slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cierre"></div>
+    <span class="etiqueta">Hoy el código dejó de ser un script suelto</span>
+    <p class="enorme" data-paso="1" style="font-size: 110px; margin-top: 30px">Funciones que se reutilizan.</p>
+    <p class="enorme" data-paso="2" style="font-size: 110px">pandas que limpia y agrupa.</p>
+    <p class="enorme" data-paso="3" style="font-size: 110px">Código que avisa a tiempo.</p>
+    <p class="sub" data-paso="4" style="margin-top: auto; font-size: 40px">Lo que no terminaste, termínalo a tu ritmo: el archivo te dice cuándo está bien.</p>
+  </section>
+
+  <!-- 22 · LO QUE SIGUE -->
+  <section class="slide slide--ruta">
+    <div class="ruta-cap" style="--c: 5" data-nombre="5 · Cierre"></div>
+    <img class="marca" src="estudia/img/logo-estudia-claro.png" alt="">
+    <span class="etiqueta">Lo que sigue</span>
+    <h2 class="titulo" style="font-size: 92px">Para llevarte</h2>
+    <div class="camino">
+      <div data-paso="1" style="--c: #ff7c1a"><i>1</i><h3>Próxima sesión</h3><p>Esas funciones pasan a un flujo que corre solo, con una prueba que lo vigila.</p></div>
+      <div data-paso="2" style="--c: #cb318e"><i>2</i><h3>En tu proyecto</h3><p>Escribe una función que cargue y limpie la fuente de tu proyecto.</p></div>
+      <div data-paso="3" style="--c: #5c9100"><i>3</i><h3>Guarda tu trabajo</h3><p>Sube retos_pandas.py a tu repositorio del curso.</p></div>
+    </div>
+    <img class="pie" src="estudia/img/logos-institucionales.png" alt="">
+  </section>
+
+  <!-- 23 · GRACIAS -->
+  <section class="slide slide--portada">
+    <img class="marca" src="estudia/img/logo-estudia-oscuro.png" alt="Estud-IA">
+    <span class="etiqueta" style="margin-top: 250px">Sesión 7 · Nivel intermedio</span>
+    <div class="portada-titulo" style="margin-top: 26px">
+      <h1 class="titulo" style="font-size: 150px; line-height: 1">Gracias</h1>
+      <p class="docente">Preguntas y comentarios</p>
+    </div>
+    <div class="pie-blanco"><img src="estudia/img/logos-institucionales.png" alt="Opera: Corpogem. Apoya: Nodo y Universidad EAFIT. Organiza: Alcaldía de Medellín"></div>
+  </section>
+
+</div>
+<div class="progreso"></div>
+<script src="motor.js"></script>
+</body>
+</html>
